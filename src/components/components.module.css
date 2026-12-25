@@ -48,7 +48,7 @@
 }
 
 .verdict strong {
-  font-size: 1.5rem;
+  font-size: 1.4rem;
   white-space: nowrap;
 }
 
@@ -503,9 +503,14 @@
   min-width: 2.7rem;
 }
 
+.diffTrack {
+  flex: 1;
+}
+
 .diffBar {
-  max-width: calc(100% - 3.1rem);
+  display: block;
   height: 0.6rem;
+  margin-left: auto;
   border-radius: 3px;
   background: currentColor;
 }

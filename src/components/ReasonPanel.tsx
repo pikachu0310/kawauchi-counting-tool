@@ -65,10 +65,12 @@ export const ReasonPanel = ({ deck, current, baseline, verdict }: ReasonPanelPro
               <td>{now.food.toFixed(2)}</td>
               <td>
                 <span className={styles.diffCell} data-sign={Math.sign(diff)}>
-                  <span
-                    className={styles.diffBar}
-                    style={{ width: `${(Math.abs(diff) / maxDiff) * 100}%` }}
-                  />
+                  <span className={styles.diffTrack}>
+                    <span
+                      className={styles.diffBar}
+                      style={{ width: `${(Math.abs(diff) / maxDiff) * 100}%` }}
+                    />
+                  </span>
                   <span>{formatDiff(diff)}</span>
                 </span>
               </td>
