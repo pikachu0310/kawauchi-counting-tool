@@ -1,69 +1,41 @@
-import { useMemo } from "react";
-
 import { itemDefinitions } from "../data/itemDefinitions";
-import type { ItemInstanceId, ItemInstanceState } from "../types";
-import styles from "./ItemPanel.module.css";
+import type { ItemCounts, ItemId } from "../types";
+import { CountTile } from "./CountTile";
+import styles from "./components.module.css";
 
 type ItemPanelProps = {
-  itemState: ItemInstanceState;
-  onToggle: (id: ItemInstanceId) => void;
+  items: ItemCounts;
+  expectedFood: number;
+  onUse: (id: ItemId) => void;
+  onShuffle: () => void;
 };
 
-const ItemTile = ({
-  name,
-  description,
-  color,
-  active,
-  onToggle,
-}: {
-  name: string;
-  description: string;
-  color: string;
-  active: boolean;
-  onToggle: () => void;
-}) => (
-  <button
-    type="button"
-    className={`${styles.tile} ${active ? styles.active : styles.inactive}`}
-    style={{ backgroundColor: color }}
-    onClick={onToggle}
-    aria-pressed={active}
-    aria-label={`${name} / ${active ? "まだ山札にある" : "使用済み"}`}
-  >
-    <span className={styles.title}>{name}</span>
-    <span className={styles.description}>{description}</span>
-  </button>
-);
-
-export const ItemPanel = ({ itemState, onToggle }: ItemPanelProps) => {
-  const tiles = useMemo(() => {
-    return itemDefinitions.flatMap((item) =>
-      Array.from({ length: item.count }).map((_, index) => {
-        const instanceId = `${item.id}__${index}` as ItemInstanceId;
-        return {
-          instanceId,
-          item,
-          active: itemState[instanceId],
-        };
-      }),
-    );
-  }, [itemState]);
-
-  return (
-    <section className={styles.panel}>
+export const ItemPanel = ({ items, expectedFood, onUse, onShuffle }: ItemPanelProps) => (
+  <section className={styles.panel}>
+    <div className={styles.panelHeader}>
       <h2>アイテムカウンティング</h2>
-      <div className={styles.grid}>
-        {tiles.map(({ instanceId, item, active }) => (
-          <ItemTile
-            key={instanceId}
-            name={item.name}
-            description={item.description}
-            color={item.color}
-            active={active}
-            onToggle={() => onToggle(instanceId)}
-          />
-        ))}
-      </div>
-    </section>
-  );
-};
+      <p>
+        アイテム1枚 ≒ 食材 <strong>{expectedFood.toFixed(2)}</strong> 個
+      </p>
+    </div>
+    <div className={styles.itemTiles}>
+      {itemDefinitions.map((item) => (
+        <CountTile
+          key={item.id}
+          name={item.name}
+          color={item.color}
+          remaining={items[item.id]}
+          max={item.count}
+          emptyLabel="出た"
+          onPress={() => onUse(item.id)}
+          detail={<span className={styles.itemDescription}>{item.description}</span>}
+        >
+          {item.name}
+        </CountTile>
+      ))}
+    </div>
+    <button type="button" className={styles.subButton} onClick={onShuffle}>
+      アイテムを混ぜ直した（18個に戻す）
+    </button>
+  </section>
+);

@@ -1,9 +1,4 @@
-import type {
-  ItemDefinition,
-  ItemId,
-  ItemInstanceId,
-  ItemInstanceState,
-} from "../types";
+import type { ItemCounts, ItemDefinition } from "../types";
 
 export const itemDefinitions: ItemDefinition[] = [
   {
@@ -99,40 +94,5 @@ export const itemDefinitions: ItemDefinition[] = [
   },
 ];
 
-export const createInitialItemState = (): ItemInstanceState => {
-  const state = {} as ItemInstanceState;
-  for (const item of itemDefinitions) {
-    for (let i = 0; i < item.count; i += 1) {
-      const id = `${item.id}__${i}` as ItemInstanceId;
-      state[id] = true;
-    }
-  }
-  return state;
-};
-
-export const deriveItemCounts = (state: ItemInstanceState) => {
-  const counts: Record<ItemId, number> = {
-    preserved_food: 0,
-    fair_scale: 0,
-    energy_drink: 0,
-    thief_bundle: 0,
-    blueprint: 0,
-    expedition_pack: 0,
-    island_badge: 0,
-    hungry_knife: 0,
-    help_ticket: 0,
-    thief_wallet: 0,
-    underground_set: 0,
-  };
-
-  for (const item of itemDefinitions) {
-    for (let i = 0; i < item.count; i += 1) {
-      const id = `${item.id}__${i}` as ItemInstanceId;
-      if (state[id]) {
-        counts[item.id] += 1;
-      }
-    }
-  }
-
-  return counts;
-};
+export const createInitialItemCounts = (): ItemCounts =>
+  Object.fromEntries(itemDefinitions.map((item) => [item.id, item.count])) as ItemCounts;

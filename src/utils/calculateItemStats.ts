@@ -1,4 +1,4 @@
-import type { ItemDefinition, ItemId, ItemInstanceState } from "../types";
+import type { ItemCounts, ItemDefinition } from "../types";
 
 export type ItemStats = {
   remaining: number;
@@ -6,26 +6,15 @@ export type ItemStats = {
 };
 
 export const calculateItemStats = (
-  itemState: ItemInstanceState,
+  itemCounts: ItemCounts,
   items: ItemDefinition[],
   expectedFoodPerCard: number,
 ): ItemStats => {
   let remaining = 0;
   let expectedFoodGain = 0;
 
-  const getAvailable = (itemId: ItemId, count: number) => {
-    let available = 0;
-    for (let i = 0; i < count; i += 1) {
-      const id = `${itemId}__${i}` as const;
-      if (itemState[id]) {
-        available += 1;
-      }
-    }
-    return available;
-  };
-
   for (const item of items) {
-    remaining += getAvailable(item.id, item.count);
+    remaining += itemCounts[item.id];
   }
 
   if (remaining === 0) {
@@ -33,7 +22,7 @@ export const calculateItemStats = (
   }
 
   for (const item of items) {
-    const available = getAvailable(item.id, item.count);
+    const available = itemCounts[item.id];
     if (available === 0) continue;
     const probability = available / remaining;
     const extraFood = (item.extraDraws ?? 0) * expectedFoodPerCard;

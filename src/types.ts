@@ -51,12 +51,15 @@ export type CardGroupId =
 export type CardGroup = {
   id: CardGroupId;
   title: string;
-  description?: string;
+  /** スマホで行の左に出す短い見出し */
+  shortTitle: string;
 };
 
 export type CardDefinition = {
   id: CardId;
   name: string;
+  /** ボタンに出す短い名前。無ければ name を使う */
+  tileName?: string;
   count: number;
   baseGain: ResourceVector;
   conditionalGain?: {
@@ -82,10 +85,6 @@ export type ConditionsState = {
 
 export type DeckState = Record<CardId, number>;
 
-export type CardInstanceId = `${CardId}__${number}`;
-
-export type CardInstanceState = Record<CardInstanceId, boolean>;
-
 export type ItemId =
   | "preserved_food"
   | "fair_scale"
@@ -109,6 +108,12 @@ export type ItemDefinition = {
   color: string;
 };
 
-export type ItemInstanceId = `${ItemId}__${number}`;
+export type ItemCounts = Record<ItemId, number>;
 
-export type ItemInstanceState = Record<ItemInstanceId, boolean>;
+/** 対戦中に押した内容。残り枚数はこの並びから毎回計算する。 */
+export type LogEntry =
+  | { kind: "card"; id: CardId }
+  | { kind: "item"; id: ItemId }
+  | { kind: "season" }
+  | { kind: "itemShuffle" }
+  | { kind: "newGame" };

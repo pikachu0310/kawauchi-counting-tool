@@ -1,9 +1,6 @@
 import type {
   CardDefinition,
   CardGroup,
-  CardId,
-  CardInstanceId,
-  CardInstanceState,
   DeckState,
 } from "../types";
 import type { ResourceVector } from "../types";
@@ -18,35 +15,42 @@ export const cardGroups: CardGroup[] = [
   {
     id: "general_gather",
     title: "採集カード",
-    description: "クリックで切り替えれます。",
+    shortTitle: "採集",
   },
   {
     id: "general_overhunt",
     title: "乱獲カード",
+    shortTitle: "乱獲",
   },
   {
     id: "item_discovery",
     title: "アイテム発見",
+    shortTitle: "発見",
   },
   {
     id: "relief_min_char",
     title: "救済シリーズ: 最少キャラ条件",
+    shortTitle: "最少",
   },
   {
     id: "relief_higher_char",
     title: "救済シリーズ: キャラ部屋合計格差条件",
-  },
-  {
-    id: "power_events",
-    title: "強力イベント",
-  },
-  {
-    id: "mono_resource",
-    title: "同色大量シリーズ",
+    shortTitle: "格差",
   },
   {
     id: "go_again",
     title: "いってらっしゃいシリーズ",
+    shortTitle: "もう1枚",
+  },
+  {
+    id: "power_events",
+    title: "強力イベント",
+    shortTitle: "強力",
+  },
+  {
+    id: "mono_resource",
+    title: "同色大量シリーズ",
+    shortTitle: "大量",
   },
 ];
 
@@ -54,6 +58,7 @@ export const cardDefinitions: CardDefinition[] = [
   {
     id: "gather_fruit2",
     name: "採集: 果物果物",
+    tileName: "果物果物",
     count: 2,
     baseGain: resource(2, 0, 0),
     imagePath: "/cards/gather_fruit2.png",
@@ -64,6 +69,7 @@ export const cardDefinitions: CardDefinition[] = [
   {
     id: "gather_meat2",
     name: "採集: お肉お肉",
+    tileName: "お肉お肉",
     count: 2,
     baseGain: resource(0, 2, 0),
     imagePath: "/cards/gather_meat2.png",
@@ -74,6 +80,7 @@ export const cardDefinitions: CardDefinition[] = [
   {
     id: "gather_fish2",
     name: "採集: お魚お魚",
+    tileName: "お魚お魚",
     count: 2,
     baseGain: resource(0, 0, 2),
     imagePath: "/cards/gather_fish2.png",
@@ -84,6 +91,7 @@ export const cardDefinitions: CardDefinition[] = [
   {
     id: "gather_fruit_meat",
     name: "採集: 果物お肉",
+    tileName: "果物お肉",
     count: 3,
     baseGain: resource(1, 1, 0),
     imagePath: "/cards/gather_fruit_meat.png",
@@ -94,6 +102,7 @@ export const cardDefinitions: CardDefinition[] = [
   {
     id: "gather_fruit_fish",
     name: "採集: 果物お魚",
+    tileName: "果物お魚",
     count: 3,
     baseGain: resource(1, 0, 1),
     imagePath: "/cards/gather_fruit_fish.png",
@@ -104,6 +113,7 @@ export const cardDefinitions: CardDefinition[] = [
   {
     id: "gather_meat_fish",
     name: "採集: お肉お魚",
+    tileName: "お肉お魚",
     count: 3,
     baseGain: resource(0, 1, 1),
     imagePath: "/cards/gather_meat_fish.png",
@@ -114,6 +124,7 @@ export const cardDefinitions: CardDefinition[] = [
   {
     id: "overhunt_fruit2",
     name: "乱獲: 果物果物",
+    tileName: "果物果物",
     count: 1,
     baseGain: resource(2, 0, 0),
     imagePath: "/cards/overhunt_fruit2.png",
@@ -124,6 +135,7 @@ export const cardDefinitions: CardDefinition[] = [
   {
     id: "overhunt_meat2",
     name: "乱獲: お肉お肉",
+    tileName: "お肉お肉",
     count: 1,
     baseGain: resource(0, 2, 0),
     imagePath: "/cards/overhunt_meat2.png",
@@ -134,6 +146,7 @@ export const cardDefinitions: CardDefinition[] = [
   {
     id: "overhunt_fish2",
     name: "乱獲: お魚お魚",
+    tileName: "お魚お魚",
     count: 1,
     baseGain: resource(0, 0, 2),
     imagePath: "/cards/overhunt_fish2.png",
@@ -374,6 +387,7 @@ export const cardDefinitions: CardDefinition[] = [
   {
     id: "go_again_fruit",
     name: "いってきまーす！（果物）",
+    tileName: "いってきまーす！果物",
     count: 1,
     baseGain: resource(1, 0, 0),
     isGoAgain: true,
@@ -385,6 +399,7 @@ export const cardDefinitions: CardDefinition[] = [
   {
     id: "go_again_meat",
     name: "いってきまーす！（お肉）",
+    tileName: "いってきまーす！お肉",
     count: 1,
     baseGain: resource(0, 1, 0),
     isGoAgain: true,
@@ -396,6 +411,7 @@ export const cardDefinitions: CardDefinition[] = [
   {
     id: "go_again_fish",
     name: "いってきまーす！（お魚）",
+    tileName: "いってきまーす！お魚",
     count: 1,
     baseGain: resource(0, 0, 1),
     isGoAgain: true,
@@ -421,36 +437,3 @@ export const createInitialDeckState = (): DeckState =>
     acc[card.id] = card.count;
     return acc;
   }, {} as DeckState);
-
-export const createInstanceId = (cardId: CardId, index: number): CardInstanceId =>
-  `${cardId}__${index}` as CardInstanceId;
-
-export const createInitialInstanceState = (): CardInstanceState => {
-  const state = {} as CardInstanceState;
-  for (const card of cardDefinitions) {
-    for (let i = 0; i < card.count; i += 1) {
-      state[createInstanceId(card.id, i)] = true;
-    }
-  }
-  return state;
-};
-
-export const deriveDeckStateFromInstances = (
-  instanceState: CardInstanceState,
-): DeckState => {
-  const deckState = cardDefinitions.reduce<DeckState>((acc, card) => {
-    acc[card.id] = 0;
-    return acc;
-  }, {} as DeckState);
-
-  for (const card of cardDefinitions) {
-    for (let i = 0; i < card.count; i += 1) {
-      const instanceId = createInstanceId(card.id, i);
-      if (instanceState[instanceId]) {
-        deckState[card.id] += 1;
-      }
-    }
-  }
-
-  return deckState;
-};

@@ -105,6 +105,8 @@ export type DeckComputationResult = {
   expectationFinal: ResourceVector;
   resourceAtLeast: ResourceThresholdMap;
   immediateGains: Record<CardId, GainInfo>;
+  /** 期待食材のうち、そのカードが受け持つ分。全部足すと foodExpectation になる。 */
+  foodContributions: Record<CardId, number>;
 };
 
 export const calculateStats = (
@@ -145,6 +147,9 @@ export const calculateStats = (
   const expectationBase = zeroVector();
   const expectationFinal = zeroVector();
   let foodExpectationFinal = 0;
+  const foodContributions = Object.fromEntries(
+    cards.map((card) => [card.id, 0]),
+  ) as Record<CardId, number>;
   const resourceAtLeast: ResourceThresholdMap = resourceTypes.reduce(
     (acc, resource) => {
       acc[resource] = { 1: 0, 2: 0, 3: 0 };
@@ -164,6 +169,7 @@ export const calculateStats = (
       expectationFinal,
       resourceAtLeast,
       immediateGains,
+      foodContributions,
       foodExpectation: 0,
     };
   }
@@ -209,6 +215,7 @@ export const calculateStats = (
     expectationFinal.meat += contributionFinal.meat;
     expectationFinal.fish += contributionFinal.fish;
     foodExpectationFinal += effectiveFood * probability;
+    foodContributions[card.id] = effectiveFood * probability;
 
     for (const resource of resourceTypes) {
       const amount = effectiveVector[resource];
@@ -230,6 +237,7 @@ export const calculateStats = (
     expectationFinal,
     resourceAtLeast,
     immediateGains,
+    foodContributions,
     foodExpectation: foodExpectationFinal,
   };
 };
