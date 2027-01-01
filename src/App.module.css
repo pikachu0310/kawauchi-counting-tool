@@ -466,7 +466,7 @@
 
 @media (max-width: 1024px) {
   .layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .leftColumn {
@@ -485,7 +485,11 @@
   }
 
   .header {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .heroMetaArea {
+    flex-wrap: wrap;
   }
 
   .heroAuthorCard {
